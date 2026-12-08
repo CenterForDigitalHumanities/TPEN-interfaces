@@ -15,7 +15,6 @@ import User from '../../api/User.js'
 import { getAgentIRIFromToken } from '../iiif-tools/index.js'
 import CheckPermissions from '../check-permissions/checkPermissions.js'
 import { detectTextLinesCombined } from "./detect-lines.js"
-import { v4 as uuidv4 } from "https://cdn.skypack.dev/uuid@9.0.1"
 import { CleanupRegistry } from '../../utilities/CleanupRegistry.js'
 import { onProjectReady } from '../../utilities/projectReady.js'
 import vault from '../../js/vault.js'
@@ -673,6 +672,9 @@ class AnnotoriousAnnotator extends HTMLElement {
     this.#osd = OpenSeadragon({
       element: this.shadowRoot.getElementById('annotator-container'),
       tileSources: imageInfo,
+      // OSD 6 defaults to the WebGL drawer, which cannot draw images loaded without CORS (tainted textures).
+      // IIIF image servers often lack CORS headers, so use the 2D canvas drawer that OSD 5 fell back to.
+      drawer: "canvas",
       prefixUrl: "../interfaces/annotator/images/",
       showFullPageControl:false,
       gestureSettingsMouse: {

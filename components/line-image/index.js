@@ -3,7 +3,7 @@ import { CleanupRegistry } from '../../utilities/CleanupRegistry.js'
 import vault from '../../js/vault.js'
 
 const CANVAS_PANEL_SCRIPT = document.createElement('script')
-CANVAS_PANEL_SCRIPT.src = "https://cdn.jsdelivr.net/npm/@digirati/canvas-panel-web-components@latest"
+CANVAS_PANEL_SCRIPT.src = "https://cdn.jsdelivr.net/npm/@digirati/canvas-panel-web-components@1.0.74"
 document.head.appendChild(CANVAS_PANEL_SCRIPT)
 
 const LINE_IMG = () => document.createElement('canvas-panel')

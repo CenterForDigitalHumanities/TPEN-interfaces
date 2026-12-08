@@ -8,7 +8,7 @@
 import { userMessage, encodeContentState } from "../iiif-tools/index.js"
 import "../line-image/index.js"
 import "../line-text/index.js"
-import { Vault } from 'https://cdn.jsdelivr.net/npm/@iiif/helpers/+esm'
+import { Vault } from 'https://cdn.jsdelivr.net/npm/@iiif/helpers@4.0.5/+esm'
 
 const vault = new Vault()
 

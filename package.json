@@ -12,9 +12,13 @@
     "pact:publish": "pact-broker publish pacts/*.json --broker-base-url $PACT_BROKER_BASE_URL --broker-token $PACT_BROKER_TOKEN"
   },
   "devDependencies": {
-    "@pact-foundation/pact": "^12.3.0",
-    "@pact-foundation/pact-node": "^10.16.0",
-    "@playwright/test": "^1.44.0",
-    "jsdom": "^24.0.0"
+    "@pact-foundation/pact": "^17.1.4",
+    "@pact-foundation/pact-cli": "^19.0.1",
+    "@playwright/test": "^1.65.2",
+    "jsdom": "^31.0.1"
+  },
+  "engines": {
+    "node": ">=24.14.0",
+    "npm": ">=11.0.0"
   }
 }

@@ -221,8 +221,10 @@ class ReadOnlyViewTranscribe extends HTMLElement {
      * Initializes the component by loading annotations and scripts.
      */
     async initialize() {
-        await this.loadAnnotations()
+        // Load OpenSeadragon and Annotorious first: loadAnnotations() ends by opening the first page,
+        // which constructs the OpenSeadragon viewer.
         await this.loadExternalScripts()
+        await this.loadAnnotations()
 
         const outerTimeoutId = setTimeout(() => {
             this.#pendingTimeouts.delete(outerTimeoutId)
@@ -429,6 +431,8 @@ class ReadOnlyViewTranscribe extends HTMLElement {
             this.#osd = OpenSeadragon({
                 element: this.shadowRoot.getElementById('annotator-container'),
                 tileSources: imageInfo,
+                // OSD 6 defaults to the WebGL drawer, which cannot draw images loaded without CORS (tainted textures).
+                drawer: "canvas",
                 prefixUrl: "../../interfaces/annotator/images/",
                 showFullPageControl: false,
                 gestureSettingsMouse: { clickToZoom: false, dblClickToZoom: true },
