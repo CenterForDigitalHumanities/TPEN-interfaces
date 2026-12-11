@@ -5,7 +5,7 @@
 
 [build.environment]
   # Prevent Netlify from trying to install Ruby/Jekyll
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
 
 # Disable automatic branch deploys (we control this via GitHub Actions)
 [context.branch-deploy]

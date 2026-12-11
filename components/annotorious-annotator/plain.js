@@ -51,13 +51,13 @@ class AnnotoriousAnnotator extends HTMLElement {
 
     render() {
       const osdScript = document.createElement("script")
-      osdScript.src = "https://cdn.jsdelivr.net/npm/openseadragon@latest/build/openseadragon/openseadragon.min.js"
+      osdScript.src = "../../components/annotorious-annotator/OSD.min.js"
       const annotoriousScript = document.createElement("script")
-      annotoriousScript.src = "https://cdn.jsdelivr.net/npm/@annotorious/openseadragon@latest/dist/annotorious-openseadragon.js"
+      annotoriousScript.src = "../../components/annotorious-annotator/AnnotoriousOSD.min.js"
 
       this.shadowRoot.innerHTML = `
         <style>
-          @import url("https://cdn.jsdelivr.net/npm/@annotorious/openseadragon@latest/dist/annotorious-openseadragon.css");
+          @import url("../../components/annotorious-annotator/AnnotoriousOSD.min.css");
           #annotator-container {
             height:  100vh;
           }
@@ -186,6 +186,8 @@ class AnnotoriousAnnotator extends HTMLElement {
       this.#osd = OpenSeadragon({
           element: this.shadowRoot.getElementById('annotator-container'),
           tileSources: imageInfo,
+          // OSD 6 defaults to the WebGL drawer, which cannot draw images loaded without CORS (tainted textures).
+          drawer: "canvas",
           prefixUrl: "./images/",
           gestureSettingsMouse:{
             clickToZoom: false,

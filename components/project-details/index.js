@@ -1,6 +1,5 @@
 import TPEN from "../../api/TPEN.js"
 import Project from "../../api/Project.js"
-import "../../components/line-image/index.js"
 import CheckPermissions from "../check-permissions/checkPermissions.js"
 import { onProjectReady } from "../../utilities/projectReady.js"
 import { CleanupRegistry } from "../../utilities/CleanupRegistry.js"
